@@ -1,11 +1,15 @@
 package com.Libarary.BookSelfdto;
 
-import java.sql.Timestamp;
-import java.time.Year;
 
+import java.sql.Timestamp;
+
+import jakarta.persistence.Column;
 import jakarta.validation.constraints.AssertTrue;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -15,8 +19,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class BookDto {
-	@NotBlank(message = "id is required")
-	private long id;
+	
+	private Long id;
 	
 
 	   @NotBlank(message = "Title is required")
@@ -28,9 +32,11 @@ public class BookDto {
 	    @NotBlank(message = "ISBN is required")
 	    private String isbn;
 
+	   
 	    @NotNull(message = "Publication year is required")
-	    @Positive(message = "Publication year must be a positive number")
-	    private Timestamp publicationYear;
+	    @Min(value = 1000, message = "Enter a valid year")
+	    @Max(value = 2026, message = "Publication year cannot be in the future")
+	    private Long publicationYear;
 
 //	    @AssertTrue(message = "Publication year cannot be in the future")
 //	    public boolean isValidPublicationYear() {
@@ -74,11 +80,11 @@ public class BookDto {
 			this.isbn = isbn;
 		}
 
-		public Timestamp getPublicationYear() {
+		public Long getPublicationYear() {
 			return publicationYear;
 		}
 
-		public void setPublicationYear(Timestamp publicationYear) {
+		public void setPublicationYear(Long publicationYear) {
 			this.publicationYear = publicationYear;
 		}
 	    

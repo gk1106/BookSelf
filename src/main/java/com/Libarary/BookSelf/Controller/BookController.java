@@ -1,8 +1,11 @@
 package com.Libarary.BookSelf.Controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -13,6 +16,7 @@ import com.Libarary.BookSelfdto.BookDto;
 
 import jakarta.validation.Valid;
 
+
 @RestController
 @RequestMapping("/api/v1")
 public class BookController {
@@ -22,23 +26,32 @@ public class BookController {
 	
 	@PostMapping("/books")
 	public ResponseEntity<String> saveBook(@RequestBody @Valid BookDto book) {
-		
-		try {
-			
-			if(book!= null) {
-				
-				bookService.saveBook(book);
-			}
-			
-			
-		} catch (Exception e) {
-			System.out.println("error on contollelr");
-		}
-		
-		
-		
-		return ResponseEntity.status(HttpStatus.CREATED).body("Books saved sucessfully");
+	    try {
+	        bookService.saveBook(book);
+	        return ResponseEntity.status(HttpStatus.CREATED).body("Book saved successfully");
+	    } catch (Exception e) {
+	        // Ideally, use a logger like log.error("Error saving book", e);
+	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+	                             .body("Failed to save book: " + e.getMessage());
+	    }
 	}
+
+
+	@GetMapping("/books")
+	public ResponseEntity<List<BookDto>> getAllBooks() {
+
+		try {
+			if(bookService.getAllBooks() != null) {
+				bookService.getAllBooks();
+			}
+		} catch (Exception e) {
+			System.out.println("error on controller");
+		}		
+		List<BookDto> books = bookService.getAllBooks();
+		return ResponseEntity.ok(books);
+		
+	}
+	
 	
 
 }

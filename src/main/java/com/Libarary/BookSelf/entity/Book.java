@@ -2,16 +2,18 @@ package com.Libarary.BookSelf.entity;
 
 import java.sql.Timestamp;
 
-import org.antlr.v4.runtime.misc.NotNull;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -22,13 +24,13 @@ import lombok.ToString;
 @Table(name="book")
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
 @ToString
 public class Book {
 	
 	@Id
 	@GeneratedValue(strategy  = GenerationType.IDENTITY)
-	@NotBlank(message="id is required")
-	private long id;
+	private Long id;
 	
 	@NotBlank(message="title is required")
 	@Column(nullable = false)
@@ -43,10 +45,12 @@ public class Book {
 	private String isbn;
 	
 	
-	@NotBlank(message="Year is required")
-	@Column(nullable = false)
-	@PastOrPresent(message="Publication year cannot be in the future")
-	private Timestamp publicationYear;
+	
+	 @NotNull(message = "Publication year is required")
+	    @Min(value = 1000, message = "Enter a valid year")
+	    @Max(value = 2026, message = "Publication year cannot be in the future")
+	    @Column(nullable = false)
+	    private Long publicationYear;
 
 
 	public long getId() {
@@ -89,12 +93,12 @@ public class Book {
 	}
 
 
-	public Timestamp getPublicationYear() {
+	public Long getPublicationYear() {
 		return publicationYear;
 	}
 
 
-	public void setPublicationYear(Timestamp publicationYear) {
+	public void setPublicationYear(Long publicationYear) {
 		this.publicationYear = publicationYear;
 	}
 	

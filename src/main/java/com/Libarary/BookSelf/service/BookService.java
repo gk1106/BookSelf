@@ -1,6 +1,8 @@
 package com.Libarary.BookSelf.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.stereotype.Service;
 
 import com.Libarary.BookSelf.entity.Book;
@@ -11,8 +13,11 @@ import com.Libarary.BookSelfdto.BookDto;
 public class BookService {
 	
 
-	@Autowired
 	private BookRepo bookRepo;
+
+	public BookService(BookRepo bookRepo) {
+		this.bookRepo = bookRepo;
+	}
 	
 	public BookDto saveBook(BookDto dto) {
 		
@@ -27,6 +32,13 @@ public class BookService {
 		
 		return mapToResponseDTO(savedBook);
 		
+	}
+
+
+	public List<BookDto> getAllBooks() {
+		return bookRepo.getAllBooks().stream()
+				.map(this::mapToResponseDTO)
+				.collect(Collectors.toList());
 	}
 	 
     private BookDto mapToResponseDTO(Book book) {
