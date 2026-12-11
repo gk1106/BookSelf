@@ -67,6 +67,15 @@ public class BookService {
         response.setPublicationYear(book.getPublicationYear());
         return response;
     }
+    
+    public Boolean deleteBookById(Long id) {
+    	if(!bookRepo.existsById(id)) {
+    		return false;
+    	}
+    	
+    	bookRepo.deleteById(id);
+    	return true;
+    }
 	
 	
 }
